@@ -1,25 +1,37 @@
 import React from "react";
 import { Badge } from "../../components/ui/badge";
 import { Button } from "../../components/ui/button";
+import {
+  Activity,
+  Bot,
+  BarChart3,
+  MessageSquare,
+  Settings,
+  ChevronRight,
+  Plus,
+  Bell,
+  User,
+  Sparkles
+} from "lucide-react";
 
 const navigationItems = [
   {
-    icon: "/u-heart-rate.svg",
+    icon: Activity,
     label: "Dashboard",
     active: false,
   },
   {
-    icon: "/svg-1.svg",
+    icon: Bot,
     label: "Agents",
     active: true,
   },
   {
-    icon: "/svg.svg",
+    icon: BarChart3,
     label: "Usage",
     active: false,
   },
   {
-    icon: "/group.png",
+    icon: MessageSquare,
     label: "Chat Log",
     active: false,
   },
@@ -38,7 +50,9 @@ export const AgentNoAgent = (): JSX.Element => {
       <aside className="flex flex-col w-[260px] bg-[#ffffff] border-r border-[#e0e2e7]">
         <header className="flex items-center justify-center gap-4 px-6 py-6 border-b border-[#e0e2e7]">
           <div className="flex items-center gap-3">
-            <img className="w-9 h-9" alt="Symbol" src="/symbol.svg" />
+            <div className="w-9 h-9 bg-blue-600 rounded-lg flex items-center justify-center">
+              <Sparkles className="w-5 h-5 text-white" />
+            </div>
             <div className="[font-family:'Urbanist',Helvetica] font-bold text-[#1b1d23] text-[32px] tracking-[-0.32px] leading-[48px] whitespace-nowrap">
               Kirichat
             </div>
@@ -47,40 +61,35 @@ export const AgentNoAgent = (): JSX.Element => {
 
         <nav className="flex flex-col gap-6 px-6 py-6 flex-1">
           <div className="flex flex-col gap-1">
-            {navigationItems.map((item, index) => (
-              <button
-                key={index}
-                className={`flex items-center gap-3 px-4 py-2 rounded-[10px] overflow-hidden ${
-                  item.active ? "bg-[#f7f8f9]" : ""
-                }`}
-              >
-                <img className="w-5 h-5" alt={item.label} src={item.icon} />
-                <span
-                  className={`flex-1 text-left [font-family:'Inter',Helvetica] font-medium text-base tracking-[0.20px] leading-6 ${
-                    item.active ? "text-[#1b1d23]" : "text-[#3d4350]"
+            {navigationItems.map((item, index) => {
+              const Icon = item.icon;
+              return (
+                <button
+                  key={index}
+                  className={`flex items-center gap-3 px-4 py-2 rounded-[10px] overflow-hidden ${
+                    item.active ? "bg-[#f7f8f9]" : ""
                   }`}
                 >
-                  {item.label}
-                </span>
-              </button>
-            ))}
+                  <Icon className="w-5 h-5" />
+                  <span
+                    className={`flex-1 text-left [font-family:'Inter',Helvetica] font-medium text-base tracking-[0.20px] leading-6 ${
+                      item.active ? "text-[#1b1d23]" : "text-[#3d4350]"
+                    }`}
+                  >
+                    {item.label}
+                  </span>
+                </button>
+              );
+            })}
 
             <button className="flex items-center justify-between px-4 py-2 rounded-[10px] overflow-hidden">
               <div className="flex items-center gap-3">
-                <img
-                  className="w-5 h-5"
-                  alt="Framework Settings"
-                  src="/svg-2.svg"
-                />
+                <Settings className="w-5 h-5" />
                 <span className="[font-family:'Inter',Helvetica] font-medium text-[#3d4350] text-base tracking-[0.20px] leading-6">
                   Framework SettingsIcon
                 </span>
               </div>
-              <img
-                className="w-5 h-5"
-                alt="Expand"
-                src="/u-angle-right-b.svg"
-              />
+              <ChevronRight className="w-5 h-5" />
             </button>
 
             <div className="flex flex-col gap-[3px] mt-2">
@@ -122,15 +131,18 @@ export const AgentNoAgent = (): JSX.Element => {
               </span>
             </Badge>
 
-            <button className="p-0.5 rounded-lg">
-              <img className="w-4 h-4" alt="Component" src="/component-1.svg" />
+            <button className="p-2 rounded-lg hover:bg-gray-100">
+              <Bell className="w-5 h-5" />
             </button>
 
-            <img
-              className="w-40 h-12"
-              alt="Button group profile"
-              src="/button-group---profile.svg"
-            />
+            <button className="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gray-100">
+              <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
+                <User className="w-5 h-5 text-gray-600" />
+              </div>
+              <span className="[font-family:'Inter',Helvetica] font-medium text-[#3d4350] text-sm">
+                Profile
+              </span>
+            </button>
           </div>
         </header>
 
@@ -145,8 +157,8 @@ export const AgentNoAgent = (): JSX.Element => {
           </div>
 
           <div className="flex flex-col items-center justify-center gap-[21px] flex-1">
-            <div className="w-[376px] h-[126px] rounded-[18.65px] overflow-hidden bg-[url(/hero-animation.png)] bg-cover bg-center relative">
-              <div className="absolute top-0 left-0 w-full h-full" />
+            <div className="w-[376px] h-[126px] rounded-[18.65px] overflow-hidden bg-gradient-to-br from-blue-500 via-blue-600 to-indigo-600 relative flex items-center justify-center">
+              <Bot className="w-16 h-16 text-white opacity-80 animate-pulse" />
             </div>
 
             <h2 className="[font-family:'Inter',Helvetica] font-bold text-[#3d4350] text-2xl text-center tracking-[0.30px] leading-6 whitespace-nowrap">
@@ -162,7 +174,7 @@ export const AgentNoAgent = (): JSX.Element => {
               <span className="[font-family:'Inter',Helvetica] font-semibold text-[#ffffff] text-sm tracking-[0.30px] leading-5 whitespace-nowrap">
                 Create new agent
               </span>
-              <img className="w-5 h-5" alt="U plus" src="/u-plus.svg" />
+              <Plus className="w-5 h-5" />
             </Button>
           </div>
         </main>
